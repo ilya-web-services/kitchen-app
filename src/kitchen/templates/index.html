@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кухня</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f5fa;
+      --glass: rgba(255, 255, 255, 0.62);
+      --glass-strong: rgba(255, 255, 255, 0.80);
+      --glass-hover: rgba(255, 255, 255, 0.88);
+      --glass-edge: rgba(255, 255, 255, 0.85);
+      --border: rgba(15, 23, 42, 0.08);
+      --text: #111827;
+      --muted: #64748b;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.13);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.14);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.14);
+      --danger: #dc2626;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 20px;
+      --orb-1: rgba(56, 189, 248, 0.28);
+      --orb-2: rgba(251, 146, 60, 0.22);
+      --orb-3: rgba(129, 140, 248, 0.22);
+      --orb-4: rgba(52, 211, 153, 0.22);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #07090f;
+        --glass: rgba(28, 32, 44, 0.56);
+        --glass-strong: rgba(38, 43, 58, 0.72);
+        --glass-hover: rgba(46, 52, 70, 0.80);
+        --glass-edge: rgba(255, 255, 255, 0.14);
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f5f7ff;
+        --muted: #98a2b3;
+        --accent: #3898ff;
+        --accent-soft: rgba(56, 152, 255, 0.20);
+        --green: #34d399;
+        --green-soft: rgba(52, 211, 153, 0.20);
+        --amber: #fbbf24;
+        --amber-soft: rgba(251, 191, 36, 0.20);
+        --indigo: #818cf8;
+        --indigo-soft: rgba(129, 140, 248, 0.22);
+        --danger: #ff6b6b;
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+        --orb-1: rgba(14, 165, 233, 0.25);
+        --orb-2: rgba(249, 115, 22, 0.18);
+        --orb-3: rgba(99, 102, 241, 0.24);
+        --orb-4: rgba(16, 185, 129, 0.18);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background:
+        radial-gradient(circle at 12% 10%, var(--orb-1), transparent 38%),
+        radial-gradient(circle at 88% 12%, var(--orb-2), transparent 36%),
+        radial-gradient(circle at 76% 88%, var(--orb-3), transparent 40%),
+        radial-gradient(circle at 16% 84%, var(--orb-4), transparent 38%);
+    }
+
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 84px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .glass {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
+    }
+
+    .glass-blur {
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
+    }
+
+    .segmented {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .segmented a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .segmented a.active {
+      background: var(--glass-strong);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 var(--glass-edge), 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { opacity: 0.9; }
+    .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(0, 122, 255, 0.28); }
+    .btn-glass {
+      background: var(--glass-strong);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-edge);
+    }
+    .btn-danger { background: transparent; color: var(--danger); padding: 4px 8px; }
+
+    .notice {
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 34px 0 12px;
+    }
+    .section-head:first-of-type { margin-top: 0; }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-1 { background: var(--green); box-shadow: 0 0 10px var(--green-soft); }
+    .dot-2 { background: var(--amber); box-shadow: 0 0 10px var(--amber-soft); }
+    .dot-3 { background: var(--indigo); box-shadow: 0 0 10px var(--indigo-soft); }
+
+    .section-count {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .list-group {
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .tier-accordion {
+      margin-bottom: 18px;
+    }
+
+    .tier-accordion > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      transition: background 0.15s ease;
+    }
+    .tier-accordion > summary::-webkit-details-marker { display: none; }
+    .tier-accordion > summary:hover { background: var(--glass-hover); }
+    .tier-accordion[open] > summary { margin-bottom: 10px; }
+
+    .tier-chevron {
+      font-size: 13px;
+      color: var(--muted);
+      transition: transform 0.18s ease;
+    }
+    .tier-accordion[open] > summary .tier-chevron {
+      transform: rotate(90deg);
+    }
+
+    .recipe-row {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: background 0.15s ease;
+    }
+    .recipe-row:hover { background: rgba(255, 255, 255, 0.18); }
+    .recipe-row:last-child { border-bottom: none; }
+
+    .dish-art {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .art-eggs { background: linear-gradient(135deg, #fde68a, #fb923c); }
+    .art-oats { background: linear-gradient(135deg, #fed7aa, #f59e0b); }
+    .art-salad { background: linear-gradient(135deg, #bbf7d0, #22c55e); }
+    .art-pasta { background: linear-gradient(135deg, #fecaca, #f97316); }
+    .art-chicken { background: linear-gradient(135deg, #fef08a, #eab308); }
+    .art-potato { background: linear-gradient(135deg, #fde68a, #b45309); }
+    .art-pancake { background: linear-gradient(135deg, #ffedd5, #fb7185); }
+    .art-beef { background: linear-gradient(135deg, #fca5a5, #b91c1c); }
+    .art-default { background: linear-gradient(135deg, #c7d2fe, #6366f1); }
+
+    .recipe-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .recipe-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .recipe-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .pill-price {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .pill-price.ready {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .recipe-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .missing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.055);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      line-height: 1.5;
+    }
+    @media (prefers-color-scheme: dark) {
+      .chip { background: rgba(255, 255, 255, 0.08); }
+    }
+
+    .recipe-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details summary {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+    }
+    details summary::-webkit-details-marker { display: none; }
+
+    details ol {
+      margin: 10px 0 6px;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .tip {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    @media (prefers-color-scheme: dark) {
+      .tip { background: rgba(255, 255, 255, 0.06); }
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      content-visibility: auto;
+      contain-intrinsic-size: 86px;
+    }
+    .row-item:last-child { border-bottom: none; }
+
+    .catalog-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .product-thumb {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .product-thumb-placeholder {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .gear-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .gear-icon.off {
+      background: rgba(100, 116, 139, 0.14);
+      color: var(--muted);
+    }
+    .gear-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .item-primary {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+    }
+    .item-primary:hover { color: var(--accent); }
+
+    .item-secondary {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cat-crumb {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .price-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .old-price {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+
+    .promo-price { color: var(--danger); }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .cat-pill {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.25);
+    }
+    .cat-pill span {
+      opacity: 0.65;
+      font-size: 12px;
+      margin-left: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="search"],
+    select {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .panel {
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toggle-disclosure { margin-bottom: 12px; }
+    .toggle-disclosure summary {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .shopping-bar {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .shopping-bar ul {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .shopping-bar li {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .shopping-bar li span:last-child {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .empty {
+      padding: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  {% set category_labels = {"stove": "Плита", "oven": "Духовка", "pan": "Сковорода", "pot": "Кастрюля", "appliance": "Техника"} %}
+  {% set tier_titles = {1: "Простые", 2: "Средние", 3: "Основательные"} %}
+  {% set dish_visuals = {
+    "scrambled_eggs_toast": ("art-eggs", "🍳"),
+    "eggs_bacon_skillet": ("art-eggs", "🥓"),
+    "hot_cheese_toast": ("art-eggs", "🥪"),
+    "cheese_omelette": ("art-eggs", "🧀"),
+    "shakshuka_skillet": ("art-eggs", "🍅"),
+    "oats_banana_bowl": ("art-oats", "🥣"),
+    "buckwheat_butter_onions": ("art-potato", "🍲"),
+    "fried_rice_egg": ("art-oats", "🍚"),
+    "couscous_butter_side": ("art-oats", "🌾"),
+    "couscous_tuna_salad": ("art-salad", "🥗"),
+    "chicken_couscous_bowl": ("art-chicken", "🍛"),
+    "greek_quick_salad": ("art-salad", "🥗"),
+    "cucumber_tomato_sour_cream": ("art-salad", "🥒"),
+    "tuna_pasta_express": ("art-pasta", "🍝"),
+    "garlic_butter_pasta": ("art-pasta", "🧄"),
+    "pasta_po_flotski": ("art-beef", "🍝"),
+    "slow_bolognese_pasta": ("art-beef", "🥩"),
+    "pan_fried_chicken_fillet": ("art-chicken", "🍗"),
+    "creamy_chicken_rice": ("art-chicken", "🍗"),
+    "chicken_creamy_garlic": ("art-chicken", "🍗"),
+    "chicken_sour_cream_stew": ("art-chicken", "🍲"),
+    "chicken_soy_honey_skillet": ("art-chicken", "🍗"),
+    "chicken_chopped_cutlets": ("art-chicken", "🥘"),
+    "baked_chicken_thighs_crispy": ("art-chicken", "🍗"),
+    "baked_chicken_potatoes": ("art-chicken", "🍗"),
+    "russian_chicken_soup": ("art-oats", "🍜"),
+    "crispy_pan_potatoes": ("art-potato", "🥔"),
+    "draniki_potato_pancakes": ("art-potato", "🥞"),
+    "syrniki_classic": ("art-pancake", "🥞"),
+    "quick_pancakes": ("art-pancake", "🥞"),
+    "stewed_cabbage_sausages": ("art-salad", "🥬"),
+    "beef_cutlets_pan": ("art-beef", "🥘"),
+    "plov_chicken": ("art-oats", "🍛"),
+    "plov_pork_classic": ("art-beef", "🍛"),
+    "russian_sous_potato_pork": ("art-beef", "🍲"),
+    "russian_sous_chicken": ("art-chicken", "🍲"),
+    "tuna_sandwiches": ("art-pasta", "🥪"),
+    "boiled_eggs_cheese_plate": ("art-eggs", "🥚"),
+    "buckwheat_milk_breakfast": ("art-oats", "🥣"),
+    "tomato_omelette": ("art-eggs", "🍅"),
+    "feta_tomato_toasts": ("art-salad", "🍞"),
+    "merchant_buckwheat_chicken": ("art-potato", "🍲"),
+    "rice_chicken_veggies": ("art-chicken", "🍚"),
+    "pan_fried_pork_onions": ("art-beef", "🥩"),
+    "mashed_potato_sausages": ("art-potato", "🌭"),
+    "pork_chops_pan": ("art-beef", "🥩"),
+    "meatball_soup": ("art-beef", "🍜"),
+    "cabbage_soup_shchi": ("art-salad", "🍲"),
+    "vegetable_potato_ragu": ("art-potato", "🥘"),
+    "baked_chicken_wings": ("art-chicken", "🍗"),
+  } %}
+
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Кухня</h1>
+        <p class="subtitle">
+          Готово сейчас: {{ stats.ready_recipes }} из {{ stats.recipe_count }}
+          · В запасах: {{ stats.inventory_count }}
+          · Каталог Lidl: {{ stats.active_catalog }}
+          {% if last_sync %}· обновлён {{ last_sync.finished_at[:10] }}{% endif %}
+        </p>
+      </div>
+
+      <div class="nav-group">
+        <nav class="segmented glass-blur" aria-label="Разделы">
+          <a href="/?tab=menu" class="{% if active_tab == 'menu' %}active{% endif %}">Меню</a>
+          <a href="/?tab=pantry" class="{% if active_tab == 'pantry' %}active{% endif %}">Запасы</a>
+          <a href="/?tab=catalog" class="{% if active_tab == 'catalog' %}active{% endif %}">Каталог</a>
+        </nav>
+        <form method="post" action="/sync">
+          <button type="submit" class="btn btn-glass glass-blur">
+            {% if is_syncing %}Обновляю…{% else %}Обновить{% endif %}
+          </button>
+        </form>
+      </div>
+    </header>
+
+    {% if notice %}
+      <div class="notice glass">{{ notice }}</div>
+    {% endif %}
+
+    {% if active_tab == "menu" %}
+      <form method="get" action="/" class="search-bar">
+        <input type="hidden" name="tab" value="menu">
+        {% if show_hidden %}<input type="hidden" name="show" value="hidden">{% endif %}
+        {% if menu_filter != "all" %}<input type="hidden" name="mf" value="{{ menu_filter }}">{% endif %}
+        <input type="search" name="mq" value="{{ menu_query }}" placeholder="Найти блюдо или продукт: курица, плов, картофель…">
+        <button type="submit" class="btn btn-glass">Найти</button>
+      </form>
+
+      <div class="cat-pills" style="justify-content:space-between;align-items:center;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          {% set menu_pills = [
+            ("all", "Все"),
+            ("ready", "Готово сейчас"),
+            ("fast", "До 20 мин"),
+            ("chicken", "С курицей"),
+            ("1", "Простые"),
+            ("2", "Средние"),
+            ("3", "Основательные"),
+          ] %}
+          {% for key, label in menu_pills %}
+            {% if menu_counts[key] > 0 or key == "all" %}
+              <a href="/?tab=menu{% if show_hidden %}&show=hidden{% endif %}&mf={{ key }}{% if menu_query %}&mq={{ menu_query }}{% endif %}" class="cat-pill glass {% if menu_filter == key %}active{% endif %}">
+                {{ label }}<span>{{ menu_counts[key] }}</span>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% if show_hidden %}
+          <a href="/?tab=menu" class="cat-pill glass" style="font-weight:600;">← К меню</a>
+        {% else %}
+          <a href="/?tab=menu&show=hidden" class="cat-pill glass">Скрытые<span>{{ hidden_count }}</span></a>
+        {% endif %}
+      </div>
+
+      <form method="get" action="/">
+        <input type="hidden" name="tab" value="menu">
+        {% if show_hidden %}
+          <input type="hidden" name="show" value="hidden">
+        {% endif %}
+        {% if menu_filter != "all" %}
+          <input type="hidden" name="mf" value="{{ menu_filter }}">
+        {% endif %}
+        {% if menu_query %}
+          <input type="hidden" name="mq" value="{{ menu_query }}">
+        {% endif %}
+
+        {% if shopping_lines %}
+          <div class="shopping-bar glass">
+            <div class="recipe-main">
+              <strong>Список покупок · {{ shopping_lines|length }} поз.</strong>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="pill-price" style="background:var(--accent-soft);color:var(--accent);">≈ {{ shopping_total|rsd }}</span>
+                <a href="/?tab=menu{% if show_hidden %}&show=hidden{% endif %}&mf={{ menu_filter }}{% if menu_query %}&mq={{ menu_query }}{% endif %}" style="font-size:12px;color:var(--muted);text-decoration:none;">Очистить</a>
+              </div>
+            </div>
+            <ul>
+              {% for line in shopping_lines %}
+                <li>
+                  <span>{{ line.label }} · {{ "%g"|format(line.qty) }} {{ line.unit }}</span>
+                  <span>{{ line.estimated_price_rsd|rsd }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        {% set ns = namespace(shown_any=false) %}
+        {% for tier in [1, 2, 3] %}
+          {% if grouped[tier] %}
+            {% set ns.shown_any = true %}
+            <details class="tier-accordion" open>
+              <summary class="glass">
+                <h2 class="tier-badge"><span class="dot dot-{{ tier }}"></span>{{ tier_titles[tier] }}</h2>
+                <span class="section-count" style="display:inline-flex;align-items:center;gap:8px;">
+                  {{ grouped[tier]|length }}
+                  <span class="tier-chevron" aria-hidden="true">›</span>
+                </span>
+              </summary>
+
+              <div class="list-group glass">
+                {% for rec in grouped[tier] %}
+                  {% set art_class, emoji = dish_visuals.get(rec.recipe.id, ("art-default", "🍽️")) %}
+                  <div class="recipe-row">
+                    <div class="dish-art {{ art_class }}" aria-hidden="true">{{ emoji }}</div>
+                    <div class="recipe-body">
+                      <div class="recipe-main">
+                        <span class="recipe-title">{{ rec.recipe.title }}</span>
+                        {% if rec.missing %}
+                          <span class="pill-price">+{{ rec.estimated_cost_rsd|rsd }}</span>
+                        {% else %}
+                          <span class="pill-price ready">Готово</span>
+                        {% endif %}
+                      </div>
+                      <div class="recipe-meta">
+                        {{ rec.recipe.prep_min + rec.recipe.cook_min }} мин · {{ rec.recipe.servings }} порц. · дома {{ rec.matched_count }}/{{ rec.required_count }}
+                      </div>
+                      {% if rec.missing %}
+                        <div class="missing-chips">
+                          {% for line in rec.missing %}
+                            <span class="chip">{{ line.label }}</span>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                      <div class="recipe-actions" style="margin-top:4px;">
+                        <details>
+                          <summary>Показать рецепт</summary>
+                          <ol>
+                            {% for step in rec.recipe.steps %}
+                              <li>{{ step }}</li>
+                            {% endfor %}
+                          </ol>
+                          {% if rec.recipe.guide_ref %}
+                            <p class="tip">{{ rec.recipe.guide_ref }}</p>
+                          {% endif %}
+                        </details>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          {% if show_hidden %}
+                            <button type="submit" formmethod="post" formaction="/recipes/{{ rec.recipe.id }}/unhide" class="btn btn-glass" style="padding:4px 11px;font-size:12px;">Вернуть</button>
+                          {% else %}
+                            <button type="submit" formmethod="post" formaction="/recipes/{{ rec.recipe.id }}/hide" class="btn btn-danger" style="font-size:12px;color:var(--muted);">Скрыть</button>
+                          {% endif %}
+                          <label class="check-label">
+                            <input type="checkbox" name="selected" value="{{ rec.recipe.id }}" {% if rec.recipe.id in selected_ids %}checked{% endif %} onchange="this.form.submit()">
+                            В список
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </details>
+          {% endif %}
+        {% endfor %}
+        {% if not ns.shown_any %}
+          <div class="panel glass empty">По выбранному фильтру блюд нет. Попробуйте сбросить поиск или переключить фильтр.</div>
+        {% endif %}
+      </form>
+
+    {% elif active_tab == "pantry" %}
+      <div class="section-head">
+        <h2 class="tier-badge">Продукты дома</h2>
+        <span class="section-count">{{ inventory|length }}</span>
+      </div>
+
+      <details class="toggle-disclosure">
+        <summary class="glass">+ Добавить продукт</summary>
+        <div class="panel glass" style="margin-top:10px;">
+          <form method="post" action="/inventory" class="form-grid">
+            <label class="field">
+              Ключ
+              <input type="text" name="item_key" list="staple-keys" placeholder="eggs" required>
+              <datalist id="staple-keys">
+                {% for st in staples %}
+                  <option value="{{ st.item_key }}">{{ st.title }}</option>
+                {% endfor %}
+              </datalist>
+            </label>
+            <label class="field">
+              Кол-во
+              <input type="number" step="0.1" name="qty" value="1" required>
+            </label>
+            <label class="field">
+              Ед.
+              <input type="text" name="unit" value="шт" required>
+            </label>
+            <label class="field">
+              Годен до
+              <input type="date" name="expires_at">
+            </label>
+            <button type="submit" class="btn btn-accent">Сохранить</button>
+          </form>
+        </div>
+      </details>
+
+      <div class="list-group glass">
+        {% if inventory %}
+          {% for item in inventory %}
+            <div class="row-item">
+              <div>
+                <div class="item-primary">{{ item.name }}</div>
+                <div class="item-secondary">{{ "%g"|format(item.qty) }} {{ item.unit }}{% if item.expires_at %} · до {{ item.expires_at }}{% endif %}</div>
+              </div>
+              <form method="post" action="/inventory/{{ item.item_key }}/delete">
+                <button type="submit" class="btn btn-danger">Удалить</button>
+              </form>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty">Пока пусто. Добавьте продукты, которые есть дома.</div>
+        {% endif %}
+      </div>
+
+      <div class="section-head">
+        <h2 class="tier-badge">Утварь</h2>
+        <span class="section-count">доступно {{ stats.available_gear }} из {{ gear|length }}</span>
+      </div>
+
+      <details class="toggle-disclosure">
+        <summary class="glass">+ Добавить утварь</summary>
+        <div class="panel glass" style="margin-top:10px;">
+          <form method="post" action="/gear" class="form-grid">
+            <label class="field">
+              ID
+              <input type="text" name="gear_id" placeholder="air_fryer" required>
+            </label>
+            <label class="field">
+              Название
+              <input type="text" name="name" placeholder="Аэрогриль" required>
+            </label>
+            <label class="field">
+              Категория
+              <select name="category">
+                {% for cat_key, cat_label in category_labels.items() %}
+                  <option value="{{ cat_key }}">{{ cat_label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label class="field">
+              Заметка
+              <input type="text" name="constraints" placeholder="4.5 л">
+            </label>
+            <button type="submit" class="btn btn-accent">Добавить</button>
+          </form>
+        </div>
+      </details>
+
+      <div class="list-group glass">
+        {% for item in gear %}
+          <div class="recipe-row" style="padding:14px 18px;">
+            <div class="gear-icon {% if not item.available %}off{% endif %}" aria-hidden="true">
+              {% if item.category == "stove" %}
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><path d="M8 16h8"/></svg>
+              {% elif item.category == "oven" %}
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="6" y="10" width="12" height="7" rx="1.5"/><path d="M8 7h2m4 0h2"/></svg>
+              {% elif item.category == "pan" %}
+                <svg viewBox="0 0 24 24"><circle cx="10" cy="12" r="6"/><path d="M16 12h5"/></svg>
+              {% elif item.category == "pot" %}
+                <svg viewBox="0 0 24 24"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7Z"/><path d="M3 10h18M9 6h6"/></svg>
+              {% else %}
+                <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              {% endif %}
+            </div>
+            <div class="recipe-body">
+              <div class="recipe-main">
+                <div>
+                  <div class="item-primary">{{ item.name }}</div>
+                  <div class="item-secondary">{{ category_labels.get(item.category, item.category) }}{% if item.constraints %} · {{ item.constraints }}{% endif %}</div>
+                </div>
+                <form method="post" action="/gear/{{ item.id }}/toggle">
+                  <input type="hidden" name="available" value="{% if item.available %}0{% else %}1{% endif %}">
+                  <button type="submit" class="btn {% if item.available %}btn-accent{% else %}btn-glass{% endif %}">
+                    {% if item.available %}Есть{% else %}Нет{% endif %}
+                  </button>
+                </form>
+              </div>
+              <details>
+                <summary>Изменить</summary>
+                <form method="post" action="/gear" class="form-grid" style="margin-top:10px;">
+                  <input type="hidden" name="gear_id" value="{{ item.id }}">
+                  <input type="hidden" name="available" value="{% if item.available %}1{% else %}0{% endif %}">
+                  <label class="field">
+                    Название
+                    <input type="text" name="name" value="{{ item.name }}" required>
+                  </label>
+                  <label class="field">
+                    Категория
+                    <select name="category">
+                      {% for cat_key, cat_label in category_labels.items() %}
+                        <option value="{{ cat_key }}" {% if item.category == cat_key %}selected{% endif %}>{{ cat_label }}</option>
+                      {% endfor %}
+                    </select>
+                  </label>
+                  <label class="field">
+                    Заметка
+                    <input type="text" name="constraints" value="{{ item.constraints }}">
+                  </label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <button type="submit" class="btn btn-glass">Сохранить</button>
+                    <button type="submit" formaction="/gear/{{ item.id }}/delete" class="btn btn-danger">Удалить</button>
+                  </div>
+                </form>
+              </details>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <form method="get" action="/" class="search-bar">
+        <input type="hidden" name="tab" value="catalog">
+        {% if active_category %}
+          <input type="hidden" name="cat" value="{{ active_category }}">
+        {% endif %}
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Поиск по-русски, по-сербски или по категории…">
+        <button type="submit" class="btn btn-glass">Найти</button>
+      </form>
+
+      {% if categories %}
+        <div class="cat-pills">
+          <a href="/?tab=catalog{% if search_query %}&q={{ search_query }}{% endif %}" class="cat-pill glass {% if not active_category %}active{% endif %}">Все</a>
+          {% for cat_name, count in categories %}
+            <a href="/?tab=catalog&cat={{ cat_name|urlencode }}{% if search_query %}&q={{ search_query }}{% endif %}" class="cat-pill glass {% if active_category == cat_name %}active{% endif %}">
+              {{ cat_name }}<span>{{ count }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if price_changes %}
+        <div class="section-head" style="margin-top:0;">
+          <h2 class="tier-badge">Изменения цен</h2>
+        </div>
+        <div class="list-group glass" style="margin-bottom:24px;">
+          {% for ch in price_changes %}
+            <div class="row-item">
+              <div class="item-primary">{{ ch.title }}</div>
+              <div class="price-col">
+                <span class="old-price">{{ ch.old_price_rsd|rsd }}</span>{{ ch.new_price_rsd|rsd }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="section-head" style="margin-top:0;">
+        <h2 class="tier-badge">{% if active_category %}{{ active_category }}{% else %}Каталог Lidl Serbia{% endif %}</h2>
+        <span class="section-count">{{ catalog|length }}</span>
+      </div>
+
+      <div class="list-group glass">
+        {% if catalog %}
+          {% for item in catalog %}
+            <div class="row-item">
+              <div class="catalog-left">
+                {% if item.image_url %}
+                  <img src="{{ item.image_url }}" alt="{{ item.title_ru or item.title }}" class="product-thumb" loading="lazy" decoding="async">
+                {% else %}
+                  <div class="product-thumb-placeholder" aria-hidden="true">🛒</div>
+                {% endif %}
+                <div>
+                  <a href="{{ item.url }}" target="_blank" rel="noopener" class="item-primary">
+                    {% if translate_catalog and item.title_ru %}{{ item.title_ru }}{% else %}{{ item.title }}{% endif %}
+                  </a>
+                  <div class="item-secondary">
+                    {% if translate_catalog and item.title_ru %}{{ item.title }}{% endif %}
+                    {% if item.packaging %}{% if translate_catalog and item.title_ru %} · {% endif %}{{ item.packaging }}{% endif %}
+                  </div>
+                  {% if item.category_path %}
+                    <span class="cat-crumb">{{ item.category_path }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="price-col">
+                {% if item.old_price_rsd is not none %}
+                  <span class="old-price">{{ item.old_price_rsd|rsd }}</span>
+                  <span class="promo-price">{{ item.price_rsd|rsd }}</span>
+                {% else %}
+                  {{ item.price_rsd|rsd }}
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty">Ничего не найдено. Попробуйте другой запрос или выберите другую категорию.</div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

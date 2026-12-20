@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    name: Format, Lint, Typecheck & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version-file: .python-version
+
+      - name: Sync dependencies
+        run: uv sync --locked
+
+      - name: Check formatting (ruff)
+        run: uv run ruff format --check .
+
+      - name: Lint code and docstrings (ruff)
+        run: uv run ruff check .
+
+      - name: Static type check (ty)
+        run: uv run ty check
+
+      - name: Run test suite (pytest)
+        run: uv run pytest -v

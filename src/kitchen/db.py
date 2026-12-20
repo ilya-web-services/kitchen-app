@@ -415,9 +415,10 @@ class KitchenRepository:
         self,
         search: str = "",
         category: str = "",
+        sort: str = "default",
         limit: int = 250,
     ) -> list[CatalogItem]:
-        """List active catalog items filtered by text and/or category path."""
+        """List active catalog items filtered by text, category, and sort order."""
         query = search.strip().lower()
         cat_filter = category.strip()
         clauses: list[str] = []
@@ -433,6 +434,12 @@ class KitchenRepository:
             clauses.append("(category_path = ? OR category_path LIKE ?)")
             params.extend([cat_filter, f"{cat_filter} › %"])
         where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        if sort == "price_asc":
+            order_sql = "(price_rsd IS NULL) ASC, price_rsd ASC, title ASC"
+        elif sort == "price_desc":
+            order_sql = "(price_rsd IS NULL) ASC, price_rsd DESC, title ASC"
+        else:
+            order_sql = "(old_price_rsd IS NOT NULL) DESC, category_path ASC, title ASC"
         params.append(limit)
         with self._connect() as conn:
             rows = conn.execute(
@@ -442,9 +449,7 @@ class KitchenRepository:
                        source, updated_at
                 FROM catalog_items
                 {where_sql}
-                ORDER BY (old_price_rsd IS NOT NULL) DESC,
-                         category_path ASC,
-                         title ASC
+                ORDER BY {order_sql}
                 LIMIT ?
                 """,
                 params,

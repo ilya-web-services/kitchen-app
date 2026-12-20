@@ -1002,14 +1002,19 @@
           <input type="hidden" name="cat" value="{{ active_category }}">
         {% endif %}
         <input type="search" name="q" value="{{ search_query }}" placeholder="Поиск по-русски, по-сербски или по категории…">
+        <select name="sort" onchange="this.form.submit()" style="width:auto;min-width:190px;">
+          <option value="default" {% if catalog_sort == "default" %}selected{% endif %}>Сначала акции</option>
+          <option value="price_asc" {% if catalog_sort == "price_asc" %}selected{% endif %}>Сначала дешёвые</option>
+          <option value="price_desc" {% if catalog_sort == "price_desc" %}selected{% endif %}>Сначала дорогие</option>
+        </select>
         <button type="submit" class="btn btn-glass">Найти</button>
       </form>
 
       {% if categories %}
         <div class="cat-pills">
-          <a href="/?tab=catalog{% if search_query %}&q={{ search_query }}{% endif %}" class="cat-pill glass {% if not active_category %}active{% endif %}">Все</a>
+          <a href="/?tab=catalog{% if search_query %}&q={{ search_query }}{% endif %}{% if catalog_sort != 'default' %}&sort={{ catalog_sort }}{% endif %}" class="cat-pill glass {% if not active_category %}active{% endif %}">Все</a>
           {% for cat_name, count in categories %}
-            <a href="/?tab=catalog&cat={{ cat_name|urlencode }}{% if search_query %}&q={{ search_query }}{% endif %}" class="cat-pill glass {% if active_category == cat_name %}active{% endif %}">
+            <a href="/?tab=catalog&cat={{ cat_name|urlencode }}{% if search_query %}&q={{ search_query }}{% endif %}{% if catalog_sort != 'default' %}&sort={{ catalog_sort }}{% endif %}" class="cat-pill glass {% if active_category == cat_name %}active{% endif %}">
               {{ cat_name }}<span>{{ count }}</span>
             </a>
           {% endfor %}

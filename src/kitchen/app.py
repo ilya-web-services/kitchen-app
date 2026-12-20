@@ -81,6 +81,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         tab: str | None = Query("menu"),
         q: str = Query(""),
         cat: str = Query(""),
+        sort: str = Query("default"),
         show: str = Query(""),
         mf: str = Query("all"),
         mq: str = Query(""),
@@ -90,18 +91,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Render the main Kitchen planner dashboard."""
         active_tab = _safe_tab(tab)
         show_hidden = show == "hidden"
-        menu_filter = (
-            mf if mf in {"all", "ready", "1", "2", "3", "fast", "chicken"} else "all"
+        catalog_sort = (
+            sort if sort in {"default", "price_asc", "price_desc"} else "default"
         )
-        menu_query = mq.strip().casefold()
         menu_filter = (
             mf if mf in {"all", "ready", "1", "2", "3", "fast", "chicken"} else "all"
         )
         menu_query = mq.strip().casefold()
         catalog_all = repo.list_catalog(limit=1000)
         catalog_view = (
-            repo.list_catalog(search=q, category=cat, limit=300)
-            if (q or cat)
+            repo.list_catalog(search=q, category=cat, sort=catalog_sort, limit=300)
+            if (q or cat or catalog_sort != "default")
             else catalog_all
         )
         categories = repo.list_categories()
@@ -239,6 +239,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "catalog": catalog_view,
                 "categories": categories,
                 "active_category": cat,
+                "catalog_sort": catalog_sort,
                 "translate_catalog": cfg.translate_catalog,
                 "show_hidden": show_hidden,
                 "hidden_count": len(hidden_ids),

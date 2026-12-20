@@ -9,6 +9,10 @@ def test_is_non_food_url_filters_household() -> None:
     assert is_non_food_url("https://www.lidl.rs/p/parkside-busilica/p1")
     assert is_non_food_url("https://www.lidl.rs/p/fairy-detergent/p2")
     assert not is_non_food_url("https://www.lidl.rs/p/deluxe-biber/p3")
+    assert not is_non_food_url("https://www.lidl.rs/p/iceberg-salata/p11151017")
+    assert not is_non_food_url("https://www.lidl.rs/p/domaca-zelena-salata/p1")
+    assert not is_non_food_url("https://www.lidl.rs/p/frikom-miks-za-rusku-salatu/p2")
+    assert not is_non_food_url("https://www.lidl.rs/p/nautica-dimljeni-slani-losos/p3")
 
 
 def test_extract_product_urls_deduplicates() -> None:

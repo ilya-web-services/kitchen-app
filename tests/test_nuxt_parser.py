@@ -119,3 +119,32 @@ def test_parse_erp_fresh_produce_fv_is_food() -> None:
     assert record.status == "ok"
     assert record.category == "F+V"
     assert record.title == "Domaći beli krompir"
+
+
+def test_parse_erp_regions_current_price_scalar() -> None:
+    payload = [
+        [],
+        {},
+        {},
+        {"&erp11031204": 4},
+        {"category": 5, "meta": 6, "price": 7, "regionsPrices": 8},
+        "Food",
+        {"title": 9},
+        {"currencyCode": 10, "packaging": 11},
+        {"1": 12},
+        "DELUXE Panettone kolač | LIDL",
+        "RSD",
+        {"text": 13},
+        {"currentPrice": 14},
+        "750 g",
+        {"price": 15, "currencyCode": 10, "packaging": 11},
+        1599.99,
+    ]
+    record = parse_nuxt_product(
+        _wrap_html(payload),
+        "https://www.lidl.rs/p/deluxe-panettone-kolac/p11031204",
+    )
+    assert record.status == "ok"
+    assert record.price_rsd == 1599.99
+    assert record.packaging == "750 g"
+    assert record.currency == "RSD"

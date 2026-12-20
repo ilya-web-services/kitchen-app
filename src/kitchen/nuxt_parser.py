@@ -229,7 +229,10 @@ def _parse_erp_product(product: dict[str, Any], url: str) -> ProductRecord:
             for key in ("currentPrice", "currentLidlPlusPrice"):
                 bucket = region.get(key)
                 if isinstance(bucket, dict):
-                    price_candidates.append(bucket.get("price") or bucket)
+                    nested = bucket.get("price")
+                    price_candidates.append(
+                        nested if isinstance(nested, dict) else bucket
+                    )
 
     price: float | None = None
     old_price: float | None = None
